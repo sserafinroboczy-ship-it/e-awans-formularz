@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wniosek o Awans - E-AWANS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 py-8 px-4">
+  <div class="max-w-2xl mx-auto">
+    <div class="bg-white rounded-[2.5rem] shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 p-8 text-center relative">
+        <!-- Language switcher -->
+        <div class="absolute top-4 right-4 flex space-x-1">
+          <button onclick="setLang('pl')" id="btn-pl" class="text-[9px] font-black px-2 py-1 rounded transition-all duration-200 bg-white text-blue-600 shadow-sm">PL</button>
+          <button onclick="setLang('en')" id="btn-en" class="text-[9px] font-black px-2 py-1 rounded transition-all duration-200 bg-white/20 text-white hover:bg-white/40">EN</button>
+          <button onclick="setLang('de')" id="btn-de" class="text-[9px] font-black px-2 py-1 rounded transition-all duration-200 bg-white/20 text-white hover:bg-white/40">DE</button>
+          <button onclick="setLang('ua')" id="btn-ua" class="text-[9px] font-black px-2 py-1 rounded transition-all duration-200 bg-white/20 text-white hover:bg-white/40">UA</button>
+          <button onclick="setLang('hi')" id="btn-hi" class="text-[9px] font-black px-2 py-1 rounded transition-all duration-200 bg-white/20 text-white hover:bg-white/40">HI</button>
+        </div>
+        
+        <h1 id="title" class="text-2xl font-black text-white uppercase tracking-widest mb-2">
+          Wniosek o Awans
+        </h1>
+        <p id="subtitle" class="text-blue-100 text-sm">
+          System E-AWANS • Elektroniczny obieg wniosków
+        </p>
+      </div>
+      
+      <!-- Form -->
+      <form id="requestForm" class="p-8 space-y-6">
+        <div>
+          <label id="label-employeeName" class="block text-[11px] font-black text-slate-600 uppercase tracking-widest mb-3">
+            Imię i nazwisko pracownika *
+          </label>
+          <input
+            type="text"
+            id="employeeName"
+            required
+            autocomplete="off"
+            class="w-full px-5 py-4 bg-white border-2 border-gray-300 rounded-2xl text-slate-900 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none shadow-sm"
+            data-placeholder-pl="np. Jan Kowalski"
+            data-placeholder-en="e.g. John Smith"
+            data-placeholder-de="z.B. Max Mustermann"
+            data-placeholder-ua="напр. Іван Петренко"
+            data-placeholder-hi="उदा. राज कुमार"
+            placeholder="np. Jan Kowalski"
+          />
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label id="label-currentPosition" class="block text-[11px] font-black text-slate-600 uppercase tracking-widest mb-3">
+              Obecne stanowisko *
+            </label>
+            <input
+              type="text"
+              id="currentPosition"
+              required
+              autocomplete="off"
+              class="w-full px-5 py-4 bg-white border-2 border-gray-300 rounded-2xl text-slate-900 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none shadow-sm"
+              data-placeholder-pl="np. Specjalista"
+              data-placeholder-en="e.g. Specialist"
+              data-placeholder-de="z.B. Spezialist"
+              data-placeholder-ua="напр. Спеціаліст"
+              data-placeholder-hi="उदा. विशेषज्ञ"
+              placeholder="np. Specjalista"
+            />
+          </div>
+          
+          <div>
+            <label id="label-requestedPosition" class="block text-[11px] font-black text-slate-600 uppercase tracking-widest mb-3">
+              Stanowisko wnioskowane *
+            </label>
+            <input
+              type="text"
+              id="requestedPosition"
+              required
+              autocomplete="off"
+              class="w-full px-5 py-4 bg-blue-50 border-2 border-blue-300 rounded-2xl font-black text-blue-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none shadow-sm"
+              data-placeholder-pl="np. Starszy Specjalista"
+              data-placeholder-en="e.g. Senior Specialist"
+              data-placeholder-de="z.B. Senior Spezialist"
+              data-placeholder-ua="напр. Старший спеціаліст"
+              data-placeholder-hi="उदा. वरिष्ठ विशेषज्ञ"
+              placeholder="np. Starszy Specjalista"
+            />
+          </div>
+        </div>
+        
+        <div>
+          <label id="label-justification" class="block text-[11px] font-black text-slate-600 uppercase tracking-widest mb-3">
+            Uzasadnienie wniosku *
+          </label>
+          <textarea
+            id="justification"
+            rows="5"
+            required
+            class="w-full px-6 py-5 bg-white border-2 border-gray-300 rounded-2xl text-slate-900 font-medium focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none leading-relaxed shadow-sm"
+            data-placeholder-pl="Opisz swoje osiągnięcia, doświadczenie i powody ubiegania się o awans..."
+            data-placeholder-en="Describe your achievements, experience and reasons for applying for promotion..."
+            data-placeholder-de="Beschreiben Sie Ihre Erfolge, Erfahrungen und Gründe für die Beförderung..."
+            data-placeholder-ua="Опишіть свої досягнення, досвід та причини подання заяви на підвищення..."
+            data-placeholder-hi="अपनी उपलब्धियों, अनुभव और पदोन्नति के लिए आवेदन करने के कारणों का वर्णन करें..."
+            placeholder="Opisz swoje osiągnięcia, doświadczenie i powody ubiegania się o awans..."
+          ></textarea>
+        </div>
+        
+        <div id="confirmationBox" class="p-6 rounded-2xl border-2 transition-all duration-300 bg-gray-50 border-gray-200">
+          <label class="flex items-start space-x-4 cursor-pointer">
+            <input
+              type="checkbox"
+              id="isConfirmed"
+              class="w-6 h-6 text-blue-600 rounded-lg focus:ring-blue-500 cursor-pointer mt-1"
+              onchange="updateConfirmationStyle()"
+            />
+            <span id="confirmationText" class="text-sm font-medium text-slate-700">
+              Potwierdzam zgodność podanych danych ze stanem faktycznym i wyrażam zgodę na przetwarzanie moich danych osobowych w celu rozpatrzenia wniosku o awans.
+            </span>
+          </label>
+        </div>
+        
+        <div id="errorBox" class="hidden bg-red-50 border-2 border-red-200 p-4 rounded-2xl">
+          <p id="errorText" class="text-red-600 text-sm font-bold text-center"></p>
+        </div>
+        
+        <button
+          type="submit"
+          id="submitBtn"
+          disabled
+          class="w-full py-5 rounded-2xl text-sm font-black uppercase tracking-widest shadow-xl transition-all duration-200 transform bg-gray-300 text-gray-500 cursor-not-allowed"
+        >
+          <span id="submitText">Złóż wniosek</span>
+          <span id="submittingText" class="hidden flex items-center justify-center">
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span id="submittingLabel">Wysyłanie...</span>
+          </span>
+        </button>
+      </form>
+      
+      <!-- Footer -->
+      <div class="bg-gray-50 px-8 py-4 text-center border-t border-gray-100">
+        <p id="footer" class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
+          System E-AWANS • Elektroniczny obieg wniosków
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success screen (hidden by default) -->
+  <div id="successScreen" class="hidden min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 flex items-center justify-center p-4 fixed inset-0">
+    <div class="max-w-md w-full bg-white rounded-[2.5rem] shadow-2xl p-10 text-center">
+      <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h2 id="successTitle" class="text-2xl font-black text-slate-900 mb-4">Wniosek wysłany!</h2>
+      <p id="successMessage" class="text-gray-600 mb-6">
+        Twój wniosek o awans został pomyślnie złożony i przekazany do rozpatrzenia.
+      </p>
+      <div class="bg-blue-50 rounded-2xl p-4 mb-6">
+        <p id="requestNumberLabel" class="text-xs text-gray-500 uppercase tracking-widest font-bold mb-1">Numer wniosku</p>
+        <p id="requestNumber" class="text-2xl font-black text-blue-600">EXT-PENDING</p>
+      </div>
+      <p id="closeMessage" class="text-sm text-gray-500">
+        Możesz zamknąć tę stronę. O statusie wniosku zostaniesz poinformowany przez przełożonego.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // KONFIGURACJA EMAILJS
+    // ============================================
+    const EMAILJS_PUBLIC_KEY = 'gNav33vr0CsUxhceH';
+    const EMAILJS_SERVICE_ID = 'service_av3fol9';
+    const EMAILJS_TEMPLATE_ID = 'template_8vtbfbu';
+    
+    // Adres email na który będą wysyłane wnioski
+    const TARGET_EMAIL = 'eawans@imcpoland.home.pl';
+    
+    // ============================================
+    // TŁUMACZENIA
+    // ============================================
+    const translations = {
+      pl: {
+        title: 'Wniosek o Awans',
+        subtitle: 'System E-AWANS • Elektroniczny obieg wniosków',
+        employeeName: 'Imię i nazwisko pracownika *',
+        currentPosition: 'Obecne stanowisko *',
+        requestedPosition: 'Stanowisko wnioskowane *',
+        justification: 'Uzasadnienie wniosku *',
+        confirmation: 'Potwierdzam zgodność podanych danych ze stanem faktycznym i wyrażam zgodę na przetwarzanie moich danych osobowych w celu rozpatrzenia wniosku o awans.',
+        submit: 'Złóż wniosek',
+        submitting: 'Wysyłanie...',
+        successTitle: 'Wniosek wysłany!',
+        successMessage: 'Twój wniosek o awans został pomyślnie złożony i przekazany do rozpatrzenia.',
+        requestNumber: 'Numer wniosku',
+        closeMessage: 'Możesz zamknąć tę stronę. O statusie wniosku zostaniesz poinformowany przez przełożonego.',
+        errorConfirm: 'Musisz potwierdzić zgodność danych',
+        errorFields: 'Wszystkie pola są wymagane',
+        errorSend: 'Wystąpił błąd podczas wysyłania. Spróbuj ponownie.',
+        footer: 'System E-AWANS • Elektroniczny obieg wniosków'
+      },
+      en: {
+        title: 'Promotion Request',
+        subtitle: 'E-AWANS System • Electronic Request Processing',
+        employeeName: 'Employee name *',
+        currentPosition: 'Current position *',
+        requestedPosition: 'Requested position *',
+        justification: 'Justification *',
+        confirmation: 'I confirm the accuracy of the data provided and consent to the processing of my personal data for the purpose of considering the promotion request.',
+        submit: 'Submit request',
+        submitting: 'Submitting...',
+        successTitle: 'Request submitted!',
+        successMessage: 'Your promotion request has been successfully submitted for review.',
+        requestNumber: 'Request number',
+        closeMessage: 'You can close this page. You will be informed about the status by your supervisor.',
+        errorConfirm: 'You must confirm the data accuracy',
+        errorFields: 'All fields are required',
+        errorSend: 'An error occurred while sending. Please try again.',
+        footer: 'E-AWANS System • Electronic Request Processing'
+      },
+      de: {
+        title: 'Beförderungsantrag',
+        subtitle: 'E-AWANS System • Elektronische Antragsbearbeitung',
+        employeeName: 'Name des Mitarbeiters *',
+        currentPosition: 'Aktuelle Position *',
+        requestedPosition: 'Gewünschte Position *',
+        justification: 'Begründung *',
+        confirmation: 'Ich bestätige die Richtigkeit der angegebenen Daten und stimme der Verarbeitung meiner persönlichen Daten zum Zweck der Prüfung des Beförderungsantrags zu.',
+        submit: 'Antrag einreichen',
+        submitting: 'Wird gesendet...',
+        successTitle: 'Antrag eingereicht!',
+        successMessage: 'Ihr Beförderungsantrag wurde erfolgreich zur Prüfung eingereicht.',
+        requestNumber: 'Antragsnummer',
+        closeMessage: 'Sie können diese Seite schließen. Sie werden von Ihrem Vorgesetzten über den Status informiert.',
+        errorConfirm: 'Sie müssen die Datenrichtigkeit bestätigen',
+        errorFields: 'Alle Felder sind erforderlich',
+        errorSend: 'Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.',
+        footer: 'E-AWANS System • Elektronische Antragsbearbeitung'
+      },
+      ua: {
+        title: 'Заява на підвищення',
+        subtitle: 'Система E-AWANS • Електронний обіг заяв',
+        employeeName: "Ім'я та прізвище працівника *",
+        currentPosition: 'Поточна посада *',
+        requestedPosition: 'Бажана посада *',
+        justification: 'Обґрунтування *',
+        confirmation: 'Підтверджую достовірність наданих даних та даю згоду на обробку моїх персональних даних з метою розгляду заяви на підвищення.',
+        submit: 'Подати заяву',
+        submitting: 'Надсилання...',
+        successTitle: 'Заяву подано!',
+        successMessage: 'Вашу заяву на підвищення успішно подано на розгляд.',
+        requestNumber: 'Номер заяви',
+        closeMessage: 'Ви можете закрити цю сторінку. Про статус заяви вас повідомить керівник.',
+        errorConfirm: 'Ви повинні підтвердити достовірність даних',
+        errorFields: "Всі поля обов'язкові",
+        errorSend: 'Під час надсилання сталася помилка. Спробуйте ще раз.',
+        footer: 'Система E-AWANS • Електронний обіг заяв'
+      },
+      hi: {
+        title: 'पदोन्नति अनुरोध',
+        subtitle: 'E-AWANS सिस्टम • इलेक्ट्रॉनिक अनुरोध प्रसंस्करण',
+        employeeName: 'कर्मचारी का नाम *',
+        currentPosition: 'वर्तमान पद *',
+        requestedPosition: 'अनुरोधित पद *',
+        justification: 'औचित्य *',
+        confirmation: 'मैं प्रदान किए गए डेटा की सटीकता की पुष्टि करता/करती हूं और पदोन्नति अनुरोध पर विचार करने के उद्देश्य से अपने व्यक्तिगत डेटा के प्रसंस्करण के लिए सहमति देता/देती हूं।',
+        submit: 'अनुरोध जमा करें',
+        submitting: 'जमा हो रहा है...',
+        successTitle: 'अनुरोध जमा!',
+        successMessage: 'आपका पदोन्नति अनुरोध समीक्षा के लिए सफलतापूर्वक जमा कर दिया गया है।',
+        requestNumber: 'अनुरोध संख्या',
+        closeMessage: 'आप इस पेज को बंद कर सकते हैं। स्थिति के बारे में आपके पर्यवेक्षक द्वारा सूचित किया जाएगा।',
+        errorConfirm: 'आपको डेटा सटीकता की पुष्टि करनी होगी',
+        errorFields: 'सभी फ़ील्ड आवश्यक हैं',
+        errorSend: 'भेजते समय एक त्रुटि हुई। कृपया पुनः प्रयास करें।',
+        footer: 'E-AWANS सिस्टम • इलेक्ट्रॉनिक अनुरोध प्रसंस्करण'
+      }
+    };
+
+    let currentLang = 'pl';
+
+    // ============================================
+    // FUNKCJE
+    // ============================================
+    
+    function setLang(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      
+      // Update buttons
+      ['pl', 'en', 'de', 'ua', 'hi'].forEach(l => {
+        const btn = document.getElementById('btn-' + l);
+        if (l === lang) {
+          btn.className = 'text-[9px] font-black px-2 py-1 rounded transition-all duration-200 bg-white text-blue-600 shadow-sm';
+        } else {
+          btn.className = 'text-[9px] font-black px-2 py-1 rounded transition-all duration-200 bg-white/20 text-white hover:bg-white/40';
+        }
+      });
+      
+      // Update texts
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('label-employeeName').textContent = t.employeeName;
+      document.getElementById('label-currentPosition').textContent = t.currentPosition;
+      document.getElementById('label-requestedPosition').textContent = t.requestedPosition;
+      document.getElementById('label-justification').textContent = t.justification;
+      document.getElementById('confirmationText').textContent = t.confirmation;
+      document.getElementById('submitText').textContent = t.submit;
+      document.getElementById('submittingLabel').textContent = t.submitting;
+      document.getElementById('footer').textContent = t.footer;
+      
+      // Success screen
+      document.getElementById('successTitle').textContent = t.successTitle;
+      document.getElementById('successMessage').textContent = t.successMessage;
+      document.getElementById('requestNumberLabel').textContent = t.requestNumber;
+      document.getElementById('closeMessage').textContent = t.closeMessage;
+      
+      // Update placeholders
+      document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(el => {
+        el.placeholder = el.getAttribute('data-placeholder-' + lang);
+      });
+    }
+
+    function updateConfirmationStyle() {
+      const checkbox = document.getElementById('isConfirmed');
+      const box = document.getElementById('confirmationBox');
+      const text = document.getElementById('confirmationText');
+      
+      if (checkbox.checked) {
+        box.className = 'p-6 rounded-2xl border-2 transition-all duration-300 bg-blue-50 border-blue-300';
+        text.className = 'text-sm font-medium text-blue-900';
+      } else {
+        box.className = 'p-6 rounded-2xl border-2 transition-all duration-300 bg-gray-50 border-gray-200';
+        text.className = 'text-sm font-medium text-slate-700';
+      }
+      
+      updateSubmitButton();
+    }
+
+    function updateSubmitButton() {
+      const justification = document.getElementById('justification').value.trim();
+      const isConfirmed = document.getElementById('isConfirmed').checked;
+      const btn = document.getElementById('submitBtn');
+      
+      const canSubmit = justification.length >= 10 && isConfirmed;
+      
+      if (canSubmit) {
+        btn.disabled = false;
+        btn.className = 'w-full py-5 rounded-2xl text-sm font-black uppercase tracking-widest shadow-xl transition-all duration-200 transform bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 text-white hover:shadow-2xl hover:scale-[1.02] active:scale-95';
+      } else {
+        btn.disabled = true;
+        btn.className = 'w-full py-5 rounded-2xl text-sm font-black uppercase tracking-widest shadow-xl transition-all duration-200 transform bg-gray-300 text-gray-500 cursor-not-allowed';
+      }
+    }
+
+    function showError(message) {
+      const errorBox = document.getElementById('errorBox');
+      const errorText = document.getElementById('errorText');
+      errorText.textContent = message;
+      errorBox.classList.remove('hidden');
+    }
+
+    function hideError() {
+      document.getElementById('errorBox').classList.add('hidden');
+    }
+
+    function setSubmitting(isSubmitting) {
+      const btn = document.getElementById('submitBtn');
+      const submitText = document.getElementById('submitText');
+      const submittingText = document.getElementById('submittingText');
+      
+      if (isSubmitting) {
+        btn.disabled = true;
+        btn.className = 'w-full py-5 rounded-2xl text-sm font-black uppercase tracking-widest shadow-xl transition-all duration-200 transform bg-gray-300 text-gray-500 cursor-not-allowed';
+        submitText.classList.add('hidden');
+        submittingText.classList.remove('hidden');
+        submittingText.classList.add('flex');
+      } else {
+        submitText.classList.remove('hidden');
+        submittingText.classList.add('hidden');
+        submittingText.classList.remove('flex');
+        updateSubmitButton();
+      }
+    }
+
+    function showSuccess(requestId) {
+      document.getElementById('requestNumber').textContent = 'EXT-' + requestId;
+      document.getElementById('successScreen').classList.remove('hidden');
+      document.getElementById('successScreen').classList.add('flex');
+    }
+
+    function generateRequestId() {
+      const now = new Date();
+      const timestamp = now.getFullYear().toString().slice(-2) + 
+                       (now.getMonth() + 1).toString().padStart(2, '0') + 
+                       now.getDate().toString().padStart(2, '0') + 
+                       now.getHours().toString().padStart(2, '0') + 
+                       now.getMinutes().toString().padStart(2, '0');
+      return timestamp;
+    }
+
+    // ============================================
+    // INICJALIZACJA
+    // ============================================
+    
+    // Initialize EmailJS
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+    
+    // Add event listeners
+    document.getElementById('justification').addEventListener('input', updateSubmitButton);
+    document.getElementById('isConfirmed').addEventListener('change', updateSubmitButton);
+    
+    // Form submit
+    document.getElementById('requestForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      hideError();
+      
+      const t = translations[currentLang];
+      
+      const employeeName = document.getElementById('employeeName').value.trim();
+      const currentPosition = document.getElementById('currentPosition').value.trim();
+      const requestedPosition = document.getElementById('requestedPosition').value.trim();
+      const justification = document.getElementById('justification').value.trim();
+      const isConfirmed = document.getElementById('isConfirmed').checked;
+      
+      if (!isConfirmed) {
+        showError(t.errorConfirm);
+        return;
+      }
+      
+      if (!employeeName || !currentPosition || !requestedPosition || !justification) {
+        showError(t.errorFields);
+        return;
+      }
+      
+      setSubmitting(true);
+      
+      const requestId = generateRequestId();
+      
+      try {
+        // Wysyłanie emaila przez EmailJS
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: TARGET_EMAIL,
+          request_id: requestId,
+          employee_name: employeeName,
+          current_position: currentPosition,
+          requested_position: requestedPosition,
+          justification: justification,
+          submitted_at: new Date().toLocaleString('pl-PL'),
+          language: currentLang
+        });
+        
+        showSuccess(requestId);
+      } catch (error) {
+        console.error('EmailJS error:', error);
+        showError(t.errorSend);
+        setSubmitting(false);
+      }
+    });
+  </script>
+</body>
+</html>
