@@ -56,21 +56,30 @@
 
         <div>
           <label id="label-employeeDepartment" class="block text-[11px] font-black text-slate-600 uppercase tracking-widest mb-3">
-            Dział *
+            Dział (hala) *
           </label>
-          <input
-            type="text"
-            id="employeeDepartment"
-            required
-            autocomplete="off"
-            class="w-full px-5 py-4 bg-white border-2 border-gray-300 rounded-2xl text-slate-900 font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none shadow-sm"
-            data-placeholder-pl="np. Produkcja"
-            data-placeholder-en="e.g. Production"
-            data-placeholder-de="z.B. Produktion"
-            data-placeholder-ua="напр. Виробництво"
-            data-placeholder-hi="उदा. उत्पादन"
-            placeholder="np. Produkcja"
-          />
+          <div class="flex flex-wrap gap-4" id="departmentCheckboxes">
+            <label id="label-H1" class="hall-option flex items-center space-x-3 px-5 py-4 bg-white border-2 border-gray-300 rounded-2xl cursor-pointer hover:border-blue-400 transition-all">
+              <input type="radio" name="employeeDepartment" value="H1" class="w-6 h-6 text-blue-600 border-2 border-gray-400 rounded focus:ring-blue-500 accent-blue-600" onchange="updateHallSelection()" />
+              <span class="font-bold text-slate-700 text-lg">H1</span>
+            </label>
+            <label id="label-H2" class="hall-option flex items-center space-x-3 px-5 py-4 bg-white border-2 border-gray-300 rounded-2xl cursor-pointer hover:border-blue-400 transition-all">
+              <input type="radio" name="employeeDepartment" value="H2" class="w-6 h-6 text-blue-600 border-2 border-gray-400 rounded focus:ring-blue-500 accent-blue-600" onchange="updateHallSelection()" />
+              <span class="font-bold text-slate-700 text-lg">H2</span>
+            </label>
+            <label id="label-H3" class="hall-option flex items-center space-x-3 px-5 py-4 bg-white border-2 border-gray-300 rounded-2xl cursor-pointer hover:border-blue-400 transition-all">
+              <input type="radio" name="employeeDepartment" value="H3" class="w-6 h-6 text-blue-600 border-2 border-gray-400 rounded focus:ring-blue-500 accent-blue-600" onchange="updateHallSelection()" />
+              <span class="font-bold text-slate-700 text-lg">H3</span>
+            </label>
+            <label id="label-H4" class="hall-option flex items-center space-x-3 px-5 py-4 bg-white border-2 border-gray-300 rounded-2xl cursor-pointer hover:border-blue-400 transition-all">
+              <input type="radio" name="employeeDepartment" value="H4" class="w-6 h-6 text-blue-600 border-2 border-gray-400 rounded focus:ring-blue-500 accent-blue-600" onchange="updateHallSelection()" />
+              <span class="font-bold text-slate-700 text-lg">H4</span>
+            </label>
+            <label id="label-H5" class="hall-option flex items-center space-x-3 px-5 py-4 bg-white border-2 border-gray-300 rounded-2xl cursor-pointer hover:border-blue-400 transition-all">
+              <input type="radio" name="employeeDepartment" value="H5" class="w-6 h-6 text-blue-600 border-2 border-gray-400 rounded focus:ring-blue-500 accent-blue-600" onchange="updateHallSelection()" />
+              <span class="font-bold text-slate-700 text-lg">H5</span>
+            </label>
+          </div>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -216,7 +225,7 @@
         title: 'Wniosek o Awans',
         subtitle: 'System E-AWANS • Elektroniczny obieg wniosków',
         employeeName: 'Imię i nazwisko pracownika *',
-        employeeDepartment: 'Dział *',
+        employeeDepartment: 'Dział (hala) *',
         currentPosition: 'Obecne stanowisko *',
         requestedPosition: 'Stanowisko wnioskowane *',
         justification: 'Uzasadnienie wniosku *',
@@ -236,7 +245,7 @@
         title: 'Promotion Request',
         subtitle: 'E-AWANS System • Electronic Request Processing',
         employeeName: 'Employee name *',
-        employeeDepartment: 'Department *',
+        employeeDepartment: 'Department (hall) *',
         currentPosition: 'Current position *',
         requestedPosition: 'Requested position *',
         justification: 'Justification *',
@@ -256,7 +265,7 @@
         title: 'Beförderungsantrag',
         subtitle: 'E-AWANS System • Elektronische Antragsbearbeitung',
         employeeName: 'Name des Mitarbeiters *',
-        employeeDepartment: 'Abteilung *',
+        employeeDepartment: 'Abteilung (Halle) *',
         currentPosition: 'Aktuelle Position *',
         requestedPosition: 'Gewünschte Position *',
         justification: 'Begründung *',
@@ -276,7 +285,7 @@
         title: 'Заява на підвищення',
         subtitle: 'Система E-AWANS • Електронний обіг заяв',
         employeeName: "Ім'я та прізвище працівника *",
-        employeeDepartment: 'Відділ *',
+        employeeDepartment: 'Відділ (зал) *',
         currentPosition: 'Поточна посада *',
         requestedPosition: 'Бажана посада *',
         justification: 'Обґрунтування *',
@@ -296,7 +305,7 @@
         title: 'पदोन्नति अनुरोध',
         subtitle: 'E-AWANS सिस्टम • इलेक्ट्रॉनिक अनुरोध प्रसंस्करण',
         employeeName: 'कर्मचारी का नाम *',
-        employeeDepartment: 'विभाग *',
+        employeeDepartment: 'विभाग (हॉल) *',
         currentPosition: 'वर्तमान पद *',
         requestedPosition: 'अनुरोधित पद *',
         justification: 'औचित्य *',
@@ -373,6 +382,18 @@
       }
       
       updateSubmitButton();
+    }
+
+    function updateHallSelection() {
+      const radios = document.querySelectorAll('input[name="employeeDepartment"]');
+      radios.forEach(radio => {
+        const label = radio.closest('label');
+        if (radio.checked) {
+          label.className = 'hall-option flex items-center space-x-3 px-5 py-4 bg-blue-50 border-2 border-blue-500 rounded-2xl cursor-pointer transition-all ring-2 ring-blue-200';
+        } else {
+          label.className = 'hall-option flex items-center space-x-3 px-5 py-4 bg-white border-2 border-gray-300 rounded-2xl cursor-pointer hover:border-blue-400 transition-all';
+        }
+      });
     }
 
     function updateSubmitButton() {
@@ -458,7 +479,8 @@
       const t = translations[currentLang];
       
       const employeeName = document.getElementById('employeeName').value.trim();
-      const employeeDepartment = document.getElementById('employeeDepartment').value.trim();
+      const employeeDepartmentRadio = document.querySelector('input[name="employeeDepartment"]:checked');
+      const employeeDepartment = employeeDepartmentRadio ? employeeDepartmentRadio.value : '';
       const currentPosition = document.getElementById('currentPosition').value.trim();
       const requestedPosition = document.getElementById('requestedPosition').value.trim();
       const justification = document.getElementById('justification').value.trim();
